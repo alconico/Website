@@ -79,8 +79,9 @@ const arrowTextNodes = document.createTreeWalker(document.body, NodeFilter.SHOW_
 let arrowNode;
 while ((arrowNode = arrowTextNodes.nextNode())) {
   arrowNode.nodeValue = arrowNode.nodeValue
-    .replaceAll('↗', '↗︎')
-    .replaceAll('↑', '↑︎')
-    .replaceAll('←', '←︎')
-    .replaceAll('→', '→︎');
+    .replaceAll('↗', '›')
+    .replaceAll('↑', '⌃')
+    .replaceAll('←', '‹')
+    .replaceAll('→', '›')
+    .replaceAll('↓', '⌄');
 }
