@@ -73,3 +73,14 @@ if (audioPlayer && playButton) {
     playButton.setAttribute('aria-label', 'Audio non disponibile');
   });
 }
+
+// Force interface arrows to use text presentation on browsers that render them as emoji.
+const arrowTextNodes = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+let arrowNode;
+while ((arrowNode = arrowTextNodes.nextNode())) {
+  arrowNode.nodeValue = arrowNode.nodeValue
+    .replaceAll('↗', '↗︎')
+    .replaceAll('↑', '↑︎')
+    .replaceAll('←', '←︎')
+    .replaceAll('→', '→︎');
+}
