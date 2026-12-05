@@ -1,6 +1,30 @@
 const playButton = document.querySelector('#playButton');
 const audioPlayer = document.querySelector('#audioPlayer');
 const trackTime = document.querySelector('.track-time');
+const trackTitle = document.querySelector('#trackTitle');
+const trackArtist = document.querySelector('#trackArtist');
+const prevTrack = document.querySelector('#prevTrack');
+const nextTrack = document.querySelector('#nextTrack');
+
+const tracks = [
+  { title: 'Rain', artist: 'NIKKOU', type: 'Nuova uscita · 2026', src: 'assets/Rain-web.wav' },
+  { title: 'Friday', artist: 'NIKKOU', type: 'Dal catalogo', src: 'assets/Friday-web.wav' },
+];
+let currentTrack = 0;
+
+const loadTrack = (index, autoplay = false) => {
+  if (!audioPlayer) return;
+  currentTrack = (index + tracks.length) % tracks.length;
+  const track = tracks[currentTrack];
+  audioPlayer.src = track.src;
+  audioPlayer.load();
+  if (trackTitle) trackTitle.textContent = track.title;
+  if (trackArtist) trackArtist.textContent = track.artist;
+  const type = document.querySelector('.track-type');
+  if (type) type.textContent = track.type;
+  if (trackTime) trackTime.textContent = '00:00 / 00:00';
+  if (autoplay) audioPlayer.play().catch(() => {});
+};
 
 const formatTime = (seconds) => {
   if (!Number.isFinite(seconds)) return '00:00';
@@ -24,6 +48,9 @@ if (playButton) {
     }
   });
 }
+
+if (prevTrack) prevTrack.addEventListener('click', () => loadTrack(currentTrack - 1, true));
+if (nextTrack) nextTrack.addEventListener('click', () => loadTrack(currentTrack + 1, true));
 
 if (audioPlayer && playButton) {
   audioPlayer.addEventListener('play', () => {
