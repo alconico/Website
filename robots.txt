@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://domenicocesarano.com/sitemap.xml
