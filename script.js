@@ -20,6 +20,8 @@ const loadTrack = (index, autoplay = false) => {
   currentTrack = (index + tracks.length) % tracks.length;
   const track = tracks[currentTrack];
   audioPlayer.src = track.src;
+  const startAt = () => { audioPlayer.currentTime = track.start || 0; };
+  audioPlayer.addEventListener('loadedmetadata', startAt, { once: true });
   audioPlayer.load();
   if (trackTitle) trackTitle.textContent = track.title;
   if (trackArtist) trackArtist.textContent = track.artist;
@@ -27,7 +29,6 @@ const loadTrack = (index, autoplay = false) => {
   if (type) type.textContent = track.type;
   if (trackTime) trackTime.textContent = '00:00 / 00:00';
   if (autoplay) {
-    audioPlayer.currentTime = track.start || 0;
     audioPlayer.play().catch(() => {});
   }
 };
@@ -46,7 +47,10 @@ if (playButton) {
     if (audioPlayer.paused) {
       if (audioPlayer.readyState === 0) audioPlayer.load();
       const activeTrack = tracks[currentTrack];
-      if (audioPlayer.currentTime === 0 && activeTrack.start) audioPlayer.currentTime = activeTrack.start;
+      if (audioPlayer.currentTime === 0 && activeTrack.start) {
+        if (audioPlayer.readyState >= 1) audioPlayer.currentTime = activeTrack.start;
+        else audioPlayer.addEventListener('loadedmetadata', () => { audioPlayer.currentTime = activeTrack.start; }, { once: true });
+      }
       audioPlayer.play().catch(() => {
         playButton.classList.remove('is-playing');
         playButton.setAttribute('aria-label', 'Audio non disponibile');
