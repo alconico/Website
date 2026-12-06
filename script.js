@@ -9,7 +9,7 @@ const nextTrack = document.querySelector('#nextTrack');
 const tracks = [
   { title: 'Rain', artist: 'NIKKOU', type: 'Nuova uscita · 2026', src: 'assets/Rain-web.wav' },
   { title: 'Friday', artist: 'NIKKOU', type: 'Dal catalogo', src: 'assets/Friday-web.wav' },
-  { title: 'Promettimi', artist: 'Simone · Ansiologia', type: 'Arrangiamenti, programmazione e basso', src: 'assets/Promettimi - Simone.mp3' },
+  { title: 'Promettimi', artist: 'Simone · Ansiologia', type: 'Arrangiamenti, programmazione e basso', src: 'assets/Promettimi - Simone.mp3', start: 5 },
   { title: 'Resti in città', artist: 'Modna', type: 'Basso · Domenico Cesarano', src: 'assets/RESTI IN CITTA - MODNA ( OFFICIAL VIDEO ).mp3' },
   { title: 'Graffiti', artist: 'NeverLandAngels', type: 'Basso · Domenico Cesarano', src: 'assets/NeverLandAngels - Graffiti.mp3' },
 ];
@@ -26,7 +26,10 @@ const loadTrack = (index, autoplay = false) => {
   const type = document.querySelector('.track-type');
   if (type) type.textContent = track.type;
   if (trackTime) trackTime.textContent = '00:00 / 00:00';
-  if (autoplay) audioPlayer.play().catch(() => {});
+  if (autoplay) {
+    audioPlayer.currentTime = track.start || 0;
+    audioPlayer.play().catch(() => {});
+  }
 };
 
 const formatTime = (seconds) => {
@@ -42,6 +45,8 @@ if (playButton) {
     if (!audioPlayer) return;
     if (audioPlayer.paused) {
       if (audioPlayer.readyState === 0) audioPlayer.load();
+      const activeTrack = tracks[currentTrack];
+      if (audioPlayer.currentTime === 0 && activeTrack.start) audioPlayer.currentTime = activeTrack.start;
       audioPlayer.play().catch(() => {
         playButton.classList.remove('is-playing');
         playButton.setAttribute('aria-label', 'Audio non disponibile');
