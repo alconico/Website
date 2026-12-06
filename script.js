@@ -76,7 +76,8 @@ if (audioPlayer && playButton) {
     playButton.setAttribute('aria-label', 'Riproduci anteprima');
   });
   audioPlayer.addEventListener('timeupdate', () => {
-    if (trackTime) trackTime.textContent = `${formatTime(audioPlayer.currentTime)} / ${formatTime(audioPlayer.duration)}`;
+    const offset = tracks[currentTrack].start || 0;
+    if (trackTime) trackTime.textContent = `${formatTime(Math.max(0, audioPlayer.currentTime - offset))} / ${formatTime(Math.max(0, audioPlayer.duration - offset))}`;
   });
   audioPlayer.addEventListener('ended', () => {
     audioPlayer.currentTime = 0;
