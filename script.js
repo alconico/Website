@@ -86,8 +86,8 @@ while ((arrowNode = arrowTextNodes.nextNode())) {
     .replaceAll('↓', '⌄');
 }
 
-document.querySelectorAll('a[href^="mailto:ciao@studiosonoro.it"]').forEach((link) => {
-  link.href = link.href.replace('ciao@studiosonoro.it', 'studiosonoro.wav@gmail.com');
+document.querySelectorAll('a[href^="mailto:"]').forEach((link) => {
+  link.href = link.href.replace(/mailto:[^?]+/, 'mailto:studiosonoro.wav@gmail.com');
 });
 const emailLink = document.querySelector('.email-link');
 if (emailLink) emailLink.firstChild.nodeValue = 'studiosonoro.wav@gmail.com ';
