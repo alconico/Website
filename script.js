@@ -9,6 +9,8 @@ const nextTrack = document.querySelector('#nextTrack');
 const tracks = [
   { title: 'Rain', artist: 'NIKKOU', type: 'Nuova uscita · 2026', src: 'assets/Rain-web.wav' },
   { title: 'Friday', artist: 'NIKKOU', type: 'Dal catalogo', src: 'assets/Friday-web.wav' },
+  { title: 'Promettimi', artist: 'Simone · Ansiologia', type: 'Arrangiamenti, programmazione e basso', src: 'assets/Promettimi - Simone.mp3' },
+  { title: 'Resti in città', artist: 'Modna', type: 'Basso · Domenico Cesarano', src: 'assets/RESTI IN CITTA - MODNA ( OFFICIAL VIDEO ).mp3' },
 ];
 let currentTrack = 0;
 
