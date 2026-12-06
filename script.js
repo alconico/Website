@@ -87,7 +87,12 @@ while ((arrowNode = arrowTextNodes.nextNode())) {
 }
 
 document.querySelectorAll('a[href^="mailto:"]').forEach((link) => {
-  link.href = link.href.replace(/mailto:[^?]+/, 'mailto:studiosonoro.wav@gmail.com');
+  const mailto = link.href.replace(/^mailto:/, '');
+  const [address, query = ''] = mailto.split('?');
+  const params = new URLSearchParams(query);
+  link.href = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent('studiosonoro.wav@gmail.com')}&su=${encodeURIComponent(params.get('subject') || '')}&body=${encodeURIComponent(params.get('body') || '')}`;
+  link.target = '_blank';
+  link.rel = 'noopener noreferrer';
 });
 const emailLink = document.querySelector('.email-link');
 if (emailLink) emailLink.firstChild.nodeValue = 'studiosonoro.wav@gmail.com ';
