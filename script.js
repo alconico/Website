@@ -133,6 +133,15 @@ if (language === 'en') {
     '.contact .section-label': 'Contact 09', '.contact h2': 'Have a musical idea?\nLet’s talk.', '.contact-details>p': 'Whether it is a lesson, a song or a project to build, we can talk about it.', '.socials a:nth-child(1)': 'Instagram', '.socials a:nth-child(2)': 'YouTube', '.socials a:nth-child(3)': 'Spotify', '.socials a:nth-child(4)': 'TikTok', '.site-footer span:nth-child(2)': 'Made with care, in Naples', '.lang-switch': 'IT'
   };
   Object.entries(translations).forEach(([selector, value]) => { const element = document.querySelector(selector); if (element) element.textContent = value; });
+  const richTranslations = {
+    '.section-intro h2': 'Learning means<br /><em>listening to yourself.</em>',
+    '.producer-grid h2': 'Ideas taking<br /><em>shape.</em>',
+    '.press-heading h2': 'Beyond my<br /><em>space.</em>',
+    '.statement-content>p:first-child': 'Technique is a<br /><em>means, not the goal.</em>',
+    '.newsletter-copy h2': 'Notes, music<br /><em>and updates.</em>',
+    '.contact h2': 'Have a musical idea?<br /><em>Let’s talk.</em>'
+  };
+  Object.entries(richTranslations).forEach(([selector, value]) => { const element = document.querySelector(selector); if (element) element.innerHTML = value; });
   const switcher = document.querySelector('.lang-switch');
   if (switcher) switcher.href = '?lang=it';
 }
