@@ -142,7 +142,7 @@ if (language === 'en') {
     '.contact h2': 'Have a musical idea?<br /><em>Let’s talk.</em>'
   };
   Object.entries(richTranslations).forEach(([selector, value]) => { const element = document.querySelector(selector); if (element) element.innerHTML = value; });
-  document.querySelectorAll('.article-card a, .journal .arrow-link').forEach((link) => { link.href = 'blog-imparare-ascoltarsi.html?lang=en'; });
+  document.querySelectorAll('.article-card a, .journal .arrow-link').forEach((link) => { link.href = 'benvenuti-in-studio-sonoro.html?lang=en'; });
   const switcher = document.querySelector('.lang-switch');
   if (switcher) switcher.href = '?lang=it';
 }
