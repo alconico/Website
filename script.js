@@ -6,12 +6,13 @@ const trackArtist = document.querySelector('#trackArtist');
 const prevTrack = document.querySelector('#prevTrack');
 const nextTrack = document.querySelector('#nextTrack');
 
+const audioRoot = window.location.protocol === 'file:' ? (window.location.pathname.includes('/en/') ? '../assets/audio/' : 'assets/audio/') : '/assets/audio/';
 const tracks = [
-  { title: 'Rain', artist: 'NIKKOU', type: 'Nuova uscita · 2026', src: '/assets/audio/Rain-web.wav' },
-  { title: 'Friday', artist: 'NIKKOU', type: 'Dal catalogo', src: '/assets/audio/Friday-web.wav' },
-  { title: 'Promettimi', artist: 'Simone · Ansiologia', type: 'Arrangiamenti, programmazione e basso', src: '/assets/audio/Promettimi - Simone.mp3', start: 9 },
-  { title: 'Resti in città', artist: 'Modna', type: 'Basso · Domenico Cesarano', src: '/assets/audio/RESTI IN CITTA - MODNA ( OFFICIAL VIDEO ).mp3' },
-  { title: 'Graffiti', artist: 'NeverLandAngels', type: 'Basso · Domenico Cesarano', src: '/assets/audio/NeverLandAngels - Graffiti.mp3' },
+  { title: 'Rain', artist: 'NIKKOU', type: 'Nuova uscita · 2026', src: audioRoot + 'Rain-web.wav' },
+  { title: 'Friday', artist: 'NIKKOU', type: 'Dal catalogo', src: audioRoot + 'Friday-web.wav' },
+  { title: 'Promettimi', artist: 'Simone · Ansiologia', type: 'Arrangiamenti, programmazione e basso', src: audioRoot + 'Promettimi - Simone.mp3', start: 9 },
+  { title: 'Resti in città', artist: 'Modna', type: 'Basso · Domenico Cesarano', src: audioRoot + 'RESTI IN CITTA - MODNA ( OFFICIAL VIDEO ).mp3' },
+  { title: 'Graffiti', artist: 'NeverLandAngels', type: 'Basso · Domenico Cesarano', src: audioRoot + 'NeverLandAngels - Graffiti.mp3' },
 ];
 let currentTrack = 0;
 
@@ -110,7 +111,7 @@ document.querySelectorAll('a[href^="mailto:"]').forEach((link) => {
 const emailLink = document.querySelector('.email-link');
 if (emailLink) emailLink.firstChild.nodeValue = 'studiosonoro.wav@gmail.com ';
 
-const language = new URLSearchParams(window.location.search).get('lang') || (window.location.pathname === '/en/' || window.location.pathname.startsWith('/en/') ? 'en' : null);
+const language = new URLSearchParams(window.location.search).get('lang') || (window.location.pathname.includes('/en/') ? 'en' : null);
 if (language === 'en') {
   document.documentElement.lang = 'en';
   const translations = {
