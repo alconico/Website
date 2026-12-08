@@ -145,5 +145,5 @@ if (language === 'en') {
   Object.entries(richTranslations).forEach(([selector, value]) => { const element = document.querySelector(selector); if (element) element.innerHTML = value; });
   document.querySelectorAll('.article-card a, .journal .arrow-link').forEach((link) => { link.href = window.location.pathname.includes('/en/') ? 'welcome-to-studio-sonoro.html?lang=en' : 'benvenuti-in-studio-sonoro.html?lang=en'; });
   const switcher = document.querySelector('.lang-switch');
-  if (switcher) switcher.href = '?lang=it';
+  if (switcher) switcher.href = window.location.pathname.includes('/en/') ? '/?lang=it' : '?lang=en';
 }
