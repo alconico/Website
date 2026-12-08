@@ -110,7 +110,7 @@ document.querySelectorAll('a[href^="mailto:"]').forEach((link) => {
 const emailLink = document.querySelector('.email-link');
 if (emailLink) emailLink.firstChild.nodeValue = 'studiosonoro.wav@gmail.com ';
 
-const language = new URLSearchParams(window.location.search).get('lang');
+const language = new URLSearchParams(window.location.search).get('lang') || (window.location.pathname === '/en/' || window.location.pathname.startsWith('/en/') ? 'en' : null);
 if (language === 'en') {
   document.documentElement.lang = 'en';
   const translations = {
