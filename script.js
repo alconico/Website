@@ -7,11 +7,11 @@ const prevTrack = document.querySelector('#prevTrack');
 const nextTrack = document.querySelector('#nextTrack');
 
 const tracks = [
-  { title: 'Rain', artist: 'NIKKOU', type: 'Nuova uscita · 2026', src: 'assets/Rain-web.wav' },
-  { title: 'Friday', artist: 'NIKKOU', type: 'Dal catalogo', src: 'assets/Friday-web.wav' },
-  { title: 'Promettimi', artist: 'Simone · Ansiologia', type: 'Arrangiamenti, programmazione e basso', src: 'assets/Promettimi - Simone.mp3', start: 9 },
-  { title: 'Resti in città', artist: 'Modna', type: 'Basso · Domenico Cesarano', src: 'assets/RESTI IN CITTA - MODNA ( OFFICIAL VIDEO ).mp3' },
-  { title: 'Graffiti', artist: 'NeverLandAngels', type: 'Basso · Domenico Cesarano', src: 'assets/NeverLandAngels - Graffiti.mp3' },
+  { title: 'Rain', artist: 'NIKKOU', type: 'Nuova uscita · 2026', src: 'assets/audio/Rain-web.wav' },
+  { title: 'Friday', artist: 'NIKKOU', type: 'Dal catalogo', src: 'assets/audio/Friday-web.wav' },
+  { title: 'Promettimi', artist: 'Simone · Ansiologia', type: 'Arrangiamenti, programmazione e basso', src: 'assets/audio/Promettimi - Simone.mp3', start: 9 },
+  { title: 'Resti in città', artist: 'Modna', type: 'Basso · Domenico Cesarano', src: 'assets/audio/RESTI IN CITTA - MODNA ( OFFICIAL VIDEO ).mp3' },
+  { title: 'Graffiti', artist: 'NeverLandAngels', type: 'Basso · Domenico Cesarano', src: 'assets/audio/NeverLandAngels - Graffiti.mp3' },
 ];
 let currentTrack = 0;
 
