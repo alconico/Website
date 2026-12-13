@@ -72,9 +72,9 @@ if (datesList && videoUpdate && videoUpdateLink) {
   const firstRow = datesList.querySelector('.date-row:nth-child(1)');
   const videoRow = datesList.querySelector('.date-row:nth-child(2)');
   if (firstRow && videoRow) datesList.insertBefore(videoRow, firstRow);
-  videoUpdate.innerHTML = isEnglish ? 'Simone — <em>A pp me</em>' : 'Simone — <em>A pp me</em>';
-  videoUpdate.style.fontFamily = "'Manrope', Arial, sans-serif";
-  videoUpdate.style.fontWeight = '700';
+  videoUpdate.textContent = 'Simone — A pp me';
+  videoUpdate.style.fontFamily = "'Literata', Georgia, serif";
+  videoUpdate.style.fontWeight = '500';
   videoUpdateLink.textContent = isEnglish ? 'Watch the video ›' : 'Guarda il video ›';
   videoUpdateLink.href = 'https://www.youtube.com/watch?v=rXnpgvUSftA';
   videoUpdateLink.target = '_blank';
