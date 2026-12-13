@@ -116,7 +116,7 @@ if (language === 'en') {
   document.documentElement.lang = 'en';
   const translations = {
     '.nav a:nth-child(1)': 'Lessons', '.nav a:nth-child(2)': 'Live', '.nav a:nth-child(3)': 'Producer', '.nav a:nth-child(4)': 'Blog',
-    '.header-cta': 'Let’s talk ›', '.eyebrow': 'Musician · Teacher · Producer', '.hero-lede': 'A space to listen, study and give shape to your ideas.',
+    '.header-cta': 'Let’s talk ›', '.eyebrow': 'Musician · Teacher · Producer', '.hero-lede': 'I play bass, teach and work on musical projects. Between the classroom, studio and stage.',
     '.button-light': 'Discover the lessons ⌄', '.text-link': 'Listen to a preview ›', '.hero-scroll': 'scroll to explore',
     '.section-intro .section-label': 'Lessons 02', '.section-intro h2': 'Learning means\nlistening to yourself.', '.section-intro>div:last-child>p': 'We start from what you hear, play and imagine, giving shape to your music.', '.arrow-link': 'Let’s build your path together ›',
     '.lesson-card:nth-child(1) h3': 'Playing\nthe bass', '.lesson-card:nth-child(1) p': 'Technique, groove and awareness to find your own way of playing.', '.lesson-card:nth-child(1) a': 'View the path ›',
