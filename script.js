@@ -62,6 +62,17 @@ if (playButton) {
   });
 }
 
+const videoUpdate = document.querySelector('.date-row:nth-child(2) strong');
+const videoUpdateLink = document.querySelector('.date-row:nth-child(2) a');
+if (videoUpdate && videoUpdateLink) {
+  const isEnglish = document.documentElement.lang === 'en';
+  videoUpdate.textContent = isEnglish ? 'Simone — A pp me' : 'Simone — A pp me';
+  videoUpdateLink.textContent = isEnglish ? 'Watch the video ›' : 'Guarda il video ›';
+  videoUpdateLink.href = 'https://www.youtube.com/watch?v=rXnpgvUSftA';
+  videoUpdateLink.target = '_blank';
+  videoUpdateLink.rel = 'noopener noreferrer';
+}
+
 if (prevTrack) prevTrack.addEventListener('click', () => loadTrack(currentTrack - 1, true));
 if (nextTrack) nextTrack.addEventListener('click', () => loadTrack(currentTrack + 1, true));
 
