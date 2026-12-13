@@ -79,7 +79,7 @@ if (datesList && videoUpdate && videoUpdateLink) {
   videoUpdateLink.rel = 'noopener noreferrer';
   const videoDate = videoRow && videoRow.querySelector('.date');
   const videoArtist = videoRow && videoRow.querySelector('.place');
-  if (videoDate) videoDate.textContent = '13.12.26';
+  if (videoDate) videoDate.textContent = '12.12.26';
   if (videoArtist) videoArtist.textContent = isEnglish ? 'ARTIST · Simone' : 'ARTISTA · Simone';
   const eventRow = datesList.querySelector('.date-row:nth-child(2)');
   if (eventRow) {
