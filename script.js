@@ -184,6 +184,8 @@ if (language === 'en') {
 }
 
 const finalDatesList = document.querySelector('.dates-list');
+const finalEventsLabel = document.querySelector('.live-section .section-label');
+if (finalEventsLabel) finalEventsLabel.innerHTML = document.documentElement.lang === 'en' ? 'What’s on <span>03</span>' : 'Appuntamenti <span>03</span>';
 if (finalDatesList) {
   const finalRows = finalDatesList.querySelectorAll('.date-row');
   const finalEventRow = finalRows[0];
