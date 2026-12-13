@@ -64,13 +64,24 @@ if (playButton) {
 
 const videoUpdate = document.querySelector('.date-row:nth-child(2) strong');
 const videoUpdateLink = document.querySelector('.date-row:nth-child(2) a');
-if (videoUpdate && videoUpdateLink) {
+const datesList = document.querySelector('.dates-list');
+if (datesList && videoUpdate && videoUpdateLink) {
   const isEnglish = document.documentElement.lang === 'en';
+  const firstRow = datesList.querySelector('.date-row:nth-child(1)');
+  const videoRow = datesList.querySelector('.date-row:nth-child(2)');
+  if (firstRow && videoRow) datesList.insertBefore(videoRow, firstRow);
   videoUpdate.textContent = isEnglish ? 'Simone — A pp me' : 'Simone — A pp me';
   videoUpdateLink.textContent = isEnglish ? 'Watch the video ›' : 'Guarda il video ›';
   videoUpdateLink.href = 'https://www.youtube.com/watch?v=rXnpgvUSftA';
   videoUpdateLink.target = '_blank';
   videoUpdateLink.rel = 'noopener noreferrer';
+  const eventRow = datesList.querySelector('.date-row:nth-child(2)');
+  if (eventRow) {
+    const eventTitle = eventRow.querySelector('strong');
+    const eventLink = eventRow.querySelector('a');
+    if (eventTitle) eventTitle.innerHTML = isEnglish ? 'Simone presents <em>Ansiologia</em>' : 'Simone presenta <em>Ansiologia</em>';
+    if (eventLink) eventLink.textContent = isEnglish ? 'Info ›' : 'Info ↗';
+  }
 }
 
 if (prevTrack) prevTrack.addEventListener('click', () => loadTrack(currentTrack - 1, true));
