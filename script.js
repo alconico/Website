@@ -74,8 +74,7 @@ if (datesList && videoUpdate && videoUpdateLink) {
   if (firstRow && videoRow) datesList.insertBefore(videoRow, firstRow);
   videoUpdate.textContent = 'Simone — A pp me';
   videoUpdate.style.fontFamily = "'Literata', Georgia, serif";
-  videoUpdate.style.fontWeight = '700';
-  videoUpdate.style.webkitTextStroke = '0.2px currentColor';
+  videoUpdate.style.fontWeight = '500';
   videoUpdateLink.textContent = isEnglish ? 'Watch the video ›' : 'Guarda il video ›';
   videoUpdateLink.href = 'https://www.youtube.com/watch?v=rXnpgvUSftA';
   videoUpdateLink.target = '_blank';
@@ -90,8 +89,7 @@ if (datesList && videoUpdate && videoUpdateLink) {
     const eventLink = eventRow.querySelector('a');
     if (eventTitle) {
       eventTitle.innerHTML = isEnglish ? 'Simone presents <em>Ansiologia</em>' : 'Simone presenta <em>Ansiologia</em>';
-      eventTitle.style.fontWeight = '700';
-      eventTitle.style.webkitTextStroke = '0.2px currentColor';
+      eventTitle.style.fontWeight = '500';
     }
     if (eventLink) eventLink.textContent = isEnglish ? 'Info ›' : 'Info ↗';
   }
