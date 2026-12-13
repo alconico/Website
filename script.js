@@ -62,15 +62,16 @@ if (playButton) {
   });
 }
 
-const videoUpdate = document.querySelector('.date-row:nth-child(2) strong');
-const videoUpdateLink = document.querySelector('.date-row:nth-child(2) a');
 const datesList = document.querySelector('.dates-list');
 const eventsLabel = document.querySelector('.live-section .section-label');
 if (eventsLabel) eventsLabel.innerHTML = document.documentElement.lang === 'en' ? 'What’s on <span>03</span>' : 'Appuntamenti <span>03</span>';
-if (datesList && videoUpdate && videoUpdateLink) {
+if (datesList) {
   const isEnglish = document.documentElement.lang === 'en';
-  const firstRow = datesList.querySelector('.date-row:nth-child(1)');
-  const videoRow = datesList.querySelector('.date-row:nth-child(2)');
+  const rows = datesList.querySelectorAll('.date-row');
+  const firstRow = rows[0];
+  const videoRow = rows[1];
+  const videoUpdate = videoRow && videoRow.querySelector('strong');
+  const videoUpdateLink = videoRow && videoRow.querySelector('a');
   if (firstRow && videoRow) datesList.insertBefore(videoRow, firstRow);
   videoUpdate.textContent = 'Simone — A pp me';
   videoUpdate.style.fontFamily = "'Literata', Georgia, serif";
