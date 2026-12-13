@@ -72,11 +72,15 @@ if (datesList && videoUpdate && videoUpdateLink) {
   const firstRow = datesList.querySelector('.date-row:nth-child(1)');
   const videoRow = datesList.querySelector('.date-row:nth-child(2)');
   if (firstRow && videoRow) datesList.insertBefore(videoRow, firstRow);
-  videoUpdate.textContent = isEnglish ? 'Simone — A pp me' : 'Simone — A pp me';
+  videoUpdate.innerHTML = isEnglish ? 'Simone — <em>A pp me</em>' : 'Simone — <em>A pp me</em>';
   videoUpdateLink.textContent = isEnglish ? 'Watch the video ›' : 'Guarda il video ›';
   videoUpdateLink.href = 'https://www.youtube.com/watch?v=rXnpgvUSftA';
   videoUpdateLink.target = '_blank';
   videoUpdateLink.rel = 'noopener noreferrer';
+  const videoDate = videoRow && videoRow.querySelector('.date');
+  const videoArtist = videoRow && videoRow.querySelector('.place');
+  if (videoDate) videoDate.textContent = '13.12.26';
+  if (videoArtist) videoArtist.textContent = isEnglish ? 'ARTIST · Simone' : 'ARTISTA · Simone';
   const eventRow = datesList.querySelector('.date-row:nth-child(2)');
   if (eventRow) {
     const eventTitle = eventRow.querySelector('strong');
