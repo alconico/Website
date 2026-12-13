@@ -118,7 +118,7 @@ if (language === 'en') {
     '.nav a:nth-child(1)': 'Lessons', '.nav a:nth-child(2)': 'Live', '.nav a:nth-child(3)': 'Producer', '.nav a:nth-child(4)': 'Blog',
     '.header-cta': 'Let’s talk ›', '.eyebrow': 'Musician · Teacher · Producer', '.hero-lede': 'I play bass, teach and work on musical projects. Between the classroom, studio and stage.',
     '.button-light': 'Discover the lessons ⌄', '.text-link': 'Listen to a preview ›', '.hero-scroll': 'scroll to explore',
-    '.section-intro .section-label': 'Lessons 02', '.section-intro h2': 'Learning means\nlistening to yourself.', '.section-intro>div:last-child>p': 'We start from what you hear, play and imagine, giving shape to your music.', '.arrow-link': 'Let’s build your path together ›',
+    '.section-intro .section-label': 'Lessons 02', '.section-intro h2': 'Learning to\nlisten.', '.section-intro>div:last-child>p': 'Sound, time, your own path.', '.arrow-link': 'Let’s build your path together ›',
     '.lesson-card:nth-child(1) h3': 'Playing\nthe bass', '.lesson-card:nth-child(1) p': 'Technique, groove and awareness to find your own way of playing.', '.lesson-card:nth-child(1) a': 'View the path ›',
     '.lesson-card:nth-child(2) h3': 'Composition,\narrangement\nand production', '.lesson-card:nth-child(2) p': 'From idea to song: we develop form, harmony, sonic identity and production together.', '.lesson-card:nth-child(2) a': 'View the path ›',
     '.lesson-card:nth-child(3) h3': 'Musical\ndirection', '.lesson-card:nth-child(3) p': 'A practical exchange to develop, organise and take a project to the stage.', '.lesson-card:nth-child(3) a': 'View the path ›',
@@ -135,7 +135,7 @@ if (language === 'en') {
   };
   Object.entries(translations).forEach(([selector, value]) => { const element = document.querySelector(selector); if (element) element.textContent = value; });
   const richTranslations = {
-    '.section-intro h2': 'Learning means<br /><em>listening to yourself.</em>',
+    '.section-intro h2': 'Learning to<br /><em>listen.</em>',
     '.producer-grid h2': 'Ideas taking<br /><em>shape.</em>',
     '.press-heading h2': 'Beyond my<br /><em>space.</em>',
     '.statement-content>p:first-child': 'Technique is a<br /><em>means, not the goal.</em>',
