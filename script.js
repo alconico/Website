@@ -137,6 +137,7 @@ if (language === 'en') {
   const richTranslations = {
     '.section-intro h2': 'Learning to<br /><em>listen.</em>',
     '.producer-grid h2': 'From an idea<br /><em>to a song.</em>',
+    '.date-row:nth-child(1) strong': 'Simone presents <em>Ansiologia</em>',
     '.press-heading h2': 'Press<br /><em>coverage.</em>',
     '.statement-content>p:first-child': 'Technique is a<br /><em>means, not the goal.</em>',
     '.newsletter-copy h2': 'Letters from the<br /><em>studio.</em>',
