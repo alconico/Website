@@ -119,7 +119,7 @@ if (language === 'en') {
     '.header-cta': 'Let’s talk ›', '.eyebrow': 'Musician · Teacher · Producer', '.hero-lede': 'I play bass, teach and work on musical projects. Between the classroom, studio and stage.',
     '.button-light': 'Discover the lessons ⌄', '.text-link': 'Listen to a preview ›', '.hero-scroll': 'scroll to explore',
     '.section-intro .section-label': 'Lessons 02', '.section-intro h2': 'Learning to\nlisten.', '.section-intro>div:last-child>p': 'Sound, time, your own path.', '.arrow-link': 'Let’s build your path together ›',
-    '.lesson-card:nth-child(1) h3': 'Playing\nthe bass', '.lesson-card:nth-child(1) p': 'Technique, groove and awareness to find your own way of playing.', '.lesson-card:nth-child(1) a': 'View the path ›',
+    '.lesson-card:nth-child(1) h3': 'Playing\nthe bass', '.lesson-card:nth-child(1) p': 'Technique, groove and repertoire.', '.lesson-card:nth-child(1) a': 'View the path ›',
     '.lesson-card:nth-child(2) h3': 'Composition,\narrangement\nand production', '.lesson-card:nth-child(2) p': 'From idea to song: we develop form, harmony, sonic identity and production together.', '.lesson-card:nth-child(2) a': 'View the path ›',
     '.lesson-card:nth-child(3) h3': 'Musical\ndirection', '.lesson-card:nth-child(3) p': 'A practical exchange to develop, organise and take a project to the stage.', '.lesson-card:nth-child(3) a': 'View the path ›',
     '.now-playing .section-label': 'From my studio', '.live-section .section-label': 'Live 03', '.live-heading h2': 'Music\nhappens.', '.live-heading p': 'Events, meetings, teaching and live projects. Here you will find upcoming opportunities and dates to remember.',
