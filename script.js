@@ -123,7 +123,7 @@ if (language === 'en') {
     '.lesson-card:nth-child(2) h3': 'Composition,\narrangement\nand production', '.lesson-card:nth-child(2) p': 'Shape your song.', '.lesson-card:nth-child(2) a': 'View the path ›',
     '.lesson-card:nth-child(3) h3': 'Musical\nmentoring', '.lesson-card:nth-child(3) p': 'A practical sounding board for your project: what it needs, how to organise it and where to begin.', '.lesson-card:nth-child(3) a': 'View the path ›',
     '.now-playing .section-label': 'From my studio', '.live-section .section-label': 'Live 03', '.live-heading h2': 'Outside the\nstudio.', '.live-heading p': 'Concerts, open classes, presentations and other events.',
-    '.producer-section .section-label': 'Producer 04', '.producer-grid h2': 'Ideas taking\nshape.', '.producer-grid>div:first-child>p': 'From the first intuition to the song, from the project to the stage: I accompany artists and musicians as they build their music.',
+    '.producer-section .section-label': 'Producer 04', '.producer-grid h2': 'From idea\nto song.', '.producer-grid>div:first-child>p': 'From the first intuition to the song, from the project to the stage: I accompany artists and musicians as they build their music.',
     '.producer-services>div:nth-child(1) strong': 'Simone — Ansiologia', '.producer-services>div:nth-child(1) p': 'Chords, lyrics, arrangement, production and project direction.', '.producer-services>div:nth-child(2) strong': 'LoFi productions', '.producer-services>div:nth-child(2) p': 'Sonic research and the construction of songs and atmospheres.', '.producer-services>div:nth-child(3) strong': 'Eroshow', '.producer-services>div:nth-child(3) p': 'The Eros Ramazzotti tribute: arrangement, musical direction and coordination.',
     '.date-row:nth-child(1) strong': 'Ansiologia presentation', '.date-row:nth-child(1) .place': 'ARTIST · Simone', '.date-row:nth-child(1) a': 'Info ›', '.date-row:nth-child(2) strong': 'New dates coming soon', '.date-row:nth-child(2) a': 'Stay updated ›',
     '.press-section .section-label': 'Press archive 05', '.press-heading h2': 'Beyond my\nspace.', '.press-heading p': 'Articles and words born around the projects I have taken part in.',
@@ -136,7 +136,7 @@ if (language === 'en') {
   Object.entries(translations).forEach(([selector, value]) => { const element = document.querySelector(selector); if (element) element.textContent = value; });
   const richTranslations = {
     '.section-intro h2': 'Learning to<br /><em>listen.</em>',
-    '.producer-grid h2': 'Ideas taking<br /><em>shape.</em>',
+    '.producer-grid h2': 'From idea<br /><em>to song.</em>',
     '.press-heading h2': 'Beyond my<br /><em>space.</em>',
     '.statement-content>p:first-child': 'Technique is a<br /><em>means, not the goal.</em>',
     '.newsletter-copy h2': 'Notes, music<br /><em>and updates.</em>',
