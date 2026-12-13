@@ -62,6 +62,30 @@ if (playButton) {
   });
 }
 
+// Apply the updates list after all language translations so they cannot overwrite it.
+const finalDatesList = document.querySelector('.dates-list');
+if (finalDatesList) {
+  const finalRows = finalDatesList.querySelectorAll('.date-row');
+  const finalEventRow = finalRows[0];
+  const finalVideoRow = finalRows[1];
+  const finalEnglish = document.documentElement.lang === 'en';
+  if (finalEventRow && finalVideoRow) {
+    finalDatesList.insertBefore(finalVideoRow, finalEventRow);
+    const finalVideoTitle = finalVideoRow.querySelector('strong');
+    const finalVideoDate = finalVideoRow.querySelector('.date');
+    const finalVideoArtist = finalVideoRow.querySelector('.place');
+    const finalVideoLink = finalVideoRow.querySelector('a');
+    const finalEventTitle = finalEventRow.querySelector('strong');
+    const finalEventLink = finalEventRow.querySelector('a');
+    if (finalVideoTitle) finalVideoTitle.textContent = 'Simone — A pp me';
+    if (finalVideoDate) finalVideoDate.textContent = '12.12.26';
+    if (finalVideoArtist) finalVideoArtist.textContent = finalEnglish ? 'ARTIST · Simone' : 'ARTISTA · Simone';
+    if (finalVideoLink) { finalVideoLink.textContent = finalEnglish ? 'Watch the video ›' : 'Guarda il video ›'; finalVideoLink.href = 'https://www.youtube.com/watch?v=rXnpgvUSftA'; finalVideoLink.target = '_blank'; finalVideoLink.rel = 'noopener noreferrer'; }
+    if (finalEventTitle) finalEventTitle.innerHTML = finalEnglish ? 'Simone presents <em>Ansiologia</em>' : 'Simone presenta <em>Ansiologia</em>';
+    if (finalEventLink) finalEventLink.textContent = finalEnglish ? 'Info ›' : 'Info ↗';
+  }
+}
+
 const datesList = document.querySelector('.dates-list');
 const eventsLabel = document.querySelector('.live-section .section-label');
 if (eventsLabel) eventsLabel.innerHTML = document.documentElement.lang === 'en' ? 'What’s on <span>03</span>' : 'Appuntamenti <span>03</span>';
