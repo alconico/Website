@@ -10,9 +10,9 @@ const audioRoot = window.location.protocol === 'file:' ? (window.location.pathna
 const tracks = [
   { title: 'Rain', artist: 'NIKKOU', type: 'Nuova uscita · 2026', src: audioRoot + 'Rain-web.wav' },
   { title: 'Friday', artist: 'NIKKOU', type: 'Dal catalogo', src: audioRoot + 'Friday-web.wav' },
-  { title: 'Promettimi', artist: 'Simone · Ansiologia', type: 'Arrangiamenti, programmazione e basso', src: audioRoot + 'Promettimi - Simone.mp3', start: 9 },
-  { title: 'Resti in città', artist: 'Modna', type: 'Basso · Domenico Cesarano', src: audioRoot + 'RESTI IN CITTA - MODNA ( OFFICIAL VIDEO ).mp3' },
-  { title: 'Graffiti', artist: 'NeverLandAngels', type: 'Basso · Domenico Cesarano', src: audioRoot + 'NeverLandAngels - Graffiti.mp3' },
+  { title: 'Promettimi', artist: 'Simone · Ansiologia', type: 'Dal catalogo', src: audioRoot + 'Promettimi - Simone.mp3', start: 9 },
+  { title: 'Resti in città', artist: 'Modna', type: 'Dal catalogo', src: audioRoot + 'RESTI IN CITTA - MODNA ( OFFICIAL VIDEO ).mp3' },
+  { title: 'Graffiti', artist: 'NeverLandAngels', type: 'Dal catalogo', src: audioRoot + 'NeverLandAngels - Graffiti.mp3' },
 ];
 let currentTrack = 0;
 
@@ -27,7 +27,7 @@ const loadTrack = (index, autoplay = false) => {
   if (trackTitle) trackTitle.textContent = track.title;
   if (trackArtist) trackArtist.textContent = track.artist;
   const type = document.querySelector('.track-type');
-  if (type) type.textContent = track.type;
+  if (type) type.textContent = document.documentElement.lang === 'en' ? (currentTrack === 0 ? 'New release · 2026' : 'From the catalogue') : track.type;
   if (trackTime) trackTime.textContent = '00:00 / 00:00';
   if (autoplay) {
     audioPlayer.play().catch(() => {});
