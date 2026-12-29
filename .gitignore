@@ -4,3 +4,7 @@ node_modules/
 .wrangler/
 assets/Friday.wav
 assets/Rain.wav
+
+# Private sheet music and the deployment-only download service
+/assets/sheet/*.pdf
+/private-download-service/
