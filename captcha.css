@@ -1,0 +1,6 @@
+/* Blend only the standard reCAPTCHA checkbox frame into Studio Sonoro's paper background.
+   The interactive challenge, logo, text, controls and verification remain untouched. */
+.ml-embedded iframe[src*="/recaptcha/api2/anchor"],
+.ml-embedded iframe[src*="/recaptcha/enterprise/anchor"] {
+  mix-blend-mode: multiply;
+}
