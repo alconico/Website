@@ -8,3 +8,6 @@ assets/Rain.wav
 # Private sheet music and the deployment-only download service
 /assets/sheet/*.pdf
 /private-download-service/
+
+# Local-only project instructions (not public site content)
+/AGENTS.md
