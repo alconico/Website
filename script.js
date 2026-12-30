@@ -178,10 +178,25 @@ if (language === 'en') {
     '.contact h2': 'Have a musical idea?<br /><em>Let’s talk.</em>'
   };
   Object.entries(richTranslations).forEach(([selector, value]) => { const element = document.querySelector(selector); if (element) element.innerHTML = value; });
-  document.querySelectorAll('.article-card[data-article=somewhere] a, .journal .arrow-link').forEach((link) => { link.href = '/en/somewhere-in-my-memory'; });
+  document.querySelectorAll('.article-card[data-article=somewhere] a').forEach((link) => { link.href = '/en/somewhere-in-my-memory'; });
+  // Resolve the latest article dynamically from the approved homepage card.
+  const latestArticle = document.querySelector('.journal .arrow-link');
+  if (latestArticle) {
+    const href = latestArticle.getAttribute('href');
+    if (/^[a-z0-9-]+$/.test(href)) {
+      latestArticle.href = window.location.protocol === 'file:' ? (window.location.pathname.includes('/en/') ? href + '.html' : 'en/' + href + '.html') : '/en/' + href;
+    }
+  }
   document.querySelectorAll('.article-card[data-article=welcome] a').forEach((link) => { link.href = '/en/welcome-to-studio-sonoro'; });
-  const switcher = document.querySelector('.lang-switch');
-  if (switcher) switcher.href = window.location.pathname.includes('/en/') ? '/?lang=it' : '?lang=en';
+}
+const switcher = document.querySelector('.lang-switch');
+if (switcher) {
+  const local = window.location.protocol === 'file:';
+  const inEnglishPath = window.location.pathname.includes('/en/');
+  const english = document.documentElement.lang === 'en';
+  switcher.href = english ? (local ? (inEnglishPath ? '../index.html' : 'index.html') : '/') : (local ? (inEnglishPath ? 'index.html' : 'en/index.html') : '/en/');
+  switcher.textContent = english ? 'IT' : 'EN';
+  switcher.setAttribute('aria-label', english ? 'Versione italiana' : 'English version');
 }
 
 const finalDatesList = document.querySelector('.dates-list');
